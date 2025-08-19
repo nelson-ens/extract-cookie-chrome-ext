@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Cookie Extractor Settings</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background: #f8fafc;
+      color: #334155;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .header h1 {
+      margin: 0 0 8px 0;
+      font-size: 28px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .header p {
+      margin: 0;
+      color: #64748b;
+      font-size: 16px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      margin: 0 0 20px 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .mapping-list {
+      margin-bottom: 24px;
+    }
+
+    .mapping-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-end;
+      padding: 12px;
+      background: #f8fafc;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .mapping-item input {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 14px;
+      background: white;
+    }
+
+    .mapping-item input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    .mapping-item input::placeholder {
+      color: #9ca3af;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-remove {
+      background: #fef2f2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+    }
+
+    .btn-remove:hover {
+      background: #fee2e2;
+    }
+
+    .btn-primary {
+      background: #3b82f6;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #2563eb;
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .actions-left {
+      display: flex;
+      gap: 12px;
+    }
+
+    .status-message {
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .status-success {
+      background: #f0f9ff;
+      color: #0369a1;
+      border: 1px solid #e0f2fe;
+    }
+
+    .status-error {
+      background: #fef2f2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: #64748b;
+    }
+
+    .empty-state svg {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 16px;
+      opacity: 0.5;
+    }
+
+    .domain-label {
+      font-weight: 500;
+      color: #1e293b;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .cookie-label {
+      font-weight: 500;
+      color: #1e293b;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .example-text {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 16px;
+      padding: 12px;
+      background: #f1f5f9;
+      border-radius: 6px;
+      border-left: 3px solid #3b82f6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Cookie Extractor Settings</h1>
+      <p>Configure domain-specific cookie extraction rules</p>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Domain & Cookie Mappings</h2>
+      
+      <div id="status-message" style="display: none;"></div>
+
+      <div id="mappings-container">
+        <div class="mapping-list" id="mapping-list">
+          <!-- Mappings will be inserted here -->
+        </div>
+
+        <div class="actions">
+          <div class="actions-left">
+            <button class="btn btn-secondary" id="add-mapping">+ Add Mapping</button>
+          </div>
+          <div>
+            <button class="btn btn-primary" id="save-settings">Save Settings</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="example-text">
+        <strong>Examples:</strong><br>
+        • Domain: <code>admin.hlx.page</code> → Cookie: <code>auth_token</code><br>
+        • Domain: <code>api.github.com</code> → Cookie: <code>access_token</code><br>
+        • Domain: <code>my-app.com</code> → Cookie: <code>session_id</code>
+      </div>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

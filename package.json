@@ -1,0 +1,16 @@
+{
+  "name": "hlx-auth-extension",
+  "version": "1.0.0",
+  "description": "Chrome extension for extracting authentication cookies for development and API testing",
+  "scripts": {
+    "build": "npm run clean && npm run package",
+    "package": "zip -r dist/hlx-auth-extension.zip . -x 'node_modules/*' 'dist/*' '.git/*' 'package*.json' '.gitignore' 'README.md'",
+    "clean": "rm -rf dist && mkdir -p dist",
+    "dev": "echo 'Load extension: chrome://extensions/ -> Load unpacked -> select this directory'",
+    "reload": "echo 'Reload extension: chrome://extensions/ -> click reload button'"
+  },
+  "keywords": ["chrome-extension", "authentication", "cookies", "development"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {}
+}
